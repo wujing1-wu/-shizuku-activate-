@@ -1,0 +1,22 @@
+name: 云端ADB激活Shizuku
+
+on:
+  workflow_dispatch:
+
+jobs:
+  activate-shizuku:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v3
+
+      - name: 安装ADB工具
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y adb
+
+      - name: 保持云端运行等待连接
+        run: |
+          echo "云端ADB已就绪！请打开手机Termux，运行反向代理脚本。"
+          # 让云端保持运行10分钟，等待手机连上来
+          sleep 600
